@@ -1306,3 +1306,4 @@ module _ {G' : AbGroup ℓ} {H' : AbGroup ℓ'} where
        (comm⨂-EM (suc n) (_⌣ₖ_ {n = zero} {m = suc n} y x)))
   ⌣ₖ-comm (suc n) (suc m) x y i =
     ⌣ₖ-comm₂ n m (evenOrOdd (suc n)) (evenOrOdd (suc m)) i .fst x .fst y
+

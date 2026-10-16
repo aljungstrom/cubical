@@ -103,8 +103,8 @@ module _ {ℓ : Level} (I J : RP∞' ℓ) {A : fst I → fst J → Type ℓ} whe
           ((i : fst I) → A i (eval⊎≃ r i)))
   Iso.fun UnordΠUnordΣ-charac = F _ (eval⊎≃Equiv I J)
   Iso.inv UnordΠUnordΣ-charac = G _ (eval⊎≃Equiv I J)
-  Iso.rightInv UnordΠUnordΣ-charac x = G→F→G _ (eval⊎≃Equiv I J) x
-  Iso.leftInv UnordΠUnordΣ-charac x = F→G→F _ (eval⊎≃Equiv I J) x
+  Iso.sec UnordΠUnordΣ-charac x = G→F→G _ (eval⊎≃Equiv I J) x
+  Iso.ret UnordΠUnordΣ-charac x = F→G→F _ (eval⊎≃Equiv I J) x
 
 UnordJoinR-funct : {I : Type ℓ} {A B : I → Type ℓ'}
   (f : (i : I) → A i → B i) → UnordJoinR-gen I A → UnordJoinR-gen I B
@@ -128,8 +128,8 @@ UnordJoinR-functIso : {I : Type ℓ} {A B : I → Type ℓ'}
   → Iso (UnordJoinR-gen I A) (UnordJoinR-gen I B)
 Iso.fun (UnordJoinR-functIso f) = UnordJoinR-funct (fst ∘ f)
 Iso.inv (UnordJoinR-functIso f) = UnordJoinR-funct (invEq ∘ f)
-Iso.rightInv (UnordJoinR-functIso f) x = UnordJoinR-Equiv-cancel (invEquiv ∘ f) x
-Iso.leftInv (UnordJoinR-functIso f) x = UnordJoinR-Equiv-cancel f x
+Iso.sec (UnordJoinR-functIso f) x = UnordJoinR-Equiv-cancel (invEquiv ∘ f) x
+Iso.ret (UnordJoinR-functIso f) x = UnordJoinR-Equiv-cancel f x
 
 -- UnordJoinR is usual join when bool indexed
 UnordJoinR→join : ∀ {ℓ} {A : Bool → Type ℓ}
@@ -153,9 +153,9 @@ join-UnordJoinR-iso : ∀ {ℓ} {A : Bool → Type ℓ}
   → Iso (UnordJoinR-gen Bool A) (join (A true) (A false))
 Iso.fun join-UnordJoinR-iso = UnordJoinR→join
 Iso.inv join-UnordJoinR-iso = join→UnordJoinR
-Iso.rightInv join-UnordJoinR-iso (inl x) = refl
-Iso.rightInv join-UnordJoinR-iso (inr x) = refl
-Iso.rightInv (join-UnordJoinR-iso {A = A}) (push a b i) j = lem j i
+Iso.sec join-UnordJoinR-iso (inl x) = refl
+Iso.sec join-UnordJoinR-iso (inr x) = refl
+Iso.sec (join-UnordJoinR-iso {A = A}) (push a b i) j = lem j i
   where
   lem : cong (UnordJoinR→join {A = A})
                (pushR (true , a) (CasesBool true a b) refl
@@ -165,10 +165,10 @@ Iso.rightInv (join-UnordJoinR-iso {A = A}) (push a b i) j = lem j i
             (pushR (true , a) (CasesBool true a b) refl)
             (sym (pushR (false , b) (CasesBool true a b) refl))
        ∙ sym (lUnit (push a b))
-Iso.leftInv join-UnordJoinR-iso (inlR (false , y)) = refl
-Iso.leftInv join-UnordJoinR-iso (inlR (true , y)) = refl
-Iso.leftInv join-UnordJoinR-iso (inrR x) = pushR (true , x true) x refl
-Iso.leftInv (join-UnordJoinR-iso {A = A}) (pushR (false , x) b p i) j =
+Iso.ret join-UnordJoinR-iso (inlR (false , y)) = refl
+Iso.ret join-UnordJoinR-iso (inlR (true , y)) = refl
+Iso.ret join-UnordJoinR-iso (inrR x) = pushR (true , x true) x refl
+Iso.ret (join-UnordJoinR-iso {A = A}) (pushR (false , x) b p i) j =
   lem x p j i
   where
   lem : (x : A false) (p : b false ≡ x)
@@ -183,7 +183,7 @@ Iso.leftInv (join-UnordJoinR-iso {A = A}) (pushR (false , x) b p i) j =
         ◁ λ i j → compPath-filler'
                     (pushR (true , b true) b refl)
                     (sym (pushR (false , b false) b refl)) (~ i) (~ j))
-Iso.leftInv (join-UnordJoinR-iso {A = A}) (pushR (true , x) b p i) j =
+Iso.ret (join-UnordJoinR-iso {A = A}) (pushR (true , x) b p i) j =
   lem x p j i
   where
   lem : (x : _) (p : b true ≡ x)
@@ -205,12 +205,12 @@ module _ {ℓ ℓ'} {A : Type ℓ} {B : A → Type ℓ'} where
   Iso.fun UnordJoinIso (pushR a b x i) =
     ((λ i → inl (fst a , x (~ i))) ∙ push (fst a , b)) i
   Iso.inv UnordJoinIso = F
-  Iso.rightInv UnordJoinIso (inl x) = refl
-  Iso.rightInv UnordJoinIso (inr x) = refl
-  Iso.rightInv UnordJoinIso (push a i) j = lUnit (push a) (~ j) i
-  Iso.leftInv UnordJoinIso (inlR x) = refl
-  Iso.leftInv UnordJoinIso (inrR x) = refl
-  Iso.leftInv UnordJoinIso (pushR a b x i) j =
+  Iso.sec UnordJoinIso (inl x) = refl
+  Iso.sec UnordJoinIso (inr x) = refl
+  Iso.sec UnordJoinIso (push a i) j = lUnit (push a) (~ j) i
+  Iso.ret UnordJoinIso (inlR x) = refl
+  Iso.ret UnordJoinIso (inrR x) = refl
+  Iso.ret UnordJoinIso (pushR a b x i) j =
     hcomp (λ k → λ{(i = i0) → inlR (fst a , x k)
                   ; (i = i1) → inrR b
                   ; (j = i0) → F (compPath-filler' (λ i → inl (fst a , x (~ i)))
@@ -794,8 +794,8 @@ module Π∗→×→Π∗-fillers
          (UnordJoinR-gen (fst J) (A true) × UnordJoinR-gen (fst J) (A false))
 Iso.fun (Π∗→×Iso J A) = Π∗→× J A
 Iso.inv (Π∗→×Iso J A) = ×→Π∗ J A
-Iso.rightInv (Π∗→×Iso J A) = ×→Π∗→× {J = J} A
-Iso.leftInv (Π∗→×Iso J A) = Π∗→×→Π∗ {J = J} A
+Iso.sec (Π∗→×Iso J A) = ×→Π∗→× {J = J} A
+Iso.ret (Π∗→×Iso J A) = Π∗→×→Π∗ {J = J} A
 
 -- this gives, via the following lemmas, that our original map
 -- Π∗→Π is an equivalence
@@ -1289,3 +1289,7 @@ UnordJoin²₂≃UnordJoin² {ℓ = ℓ} I J A =
     ∙∙ main A x
     ∙∙ Π∗→Π-Bool≡ {J = J} A
         (Π∗₂→Π∗₁ (RP∞'∙ ℓ) J A x) true
+
+
+test : {!!} →  {!c!}
+test = {!!}
